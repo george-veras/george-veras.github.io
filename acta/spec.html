@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specification · Acta</title>
+  <meta name="description" content="The Acta build specification: purpose, architecture, configuration shape, build order, non-goals and construction notes.">
+  <meta name="author" content="George Véras Valentim">
+  <link rel="icon" type="image/png" href="/acta/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120; --border: #1e3a5f; --text: #e8eef8; --muted: #8a9fbe;
+      --link: #7eb8ff; --accent: #00d4b4; --btn-a: #3b6fe0; --panel: #0d1526;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 16px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif; line-height: 1.7;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    :focus:not(:focus-visible) { outline: none; }
+    .skip-link {
+      position: absolute; top: -100%; left: 16px; z-index: 10;
+      background: var(--btn-a); color: #fff; font-weight: 700;
+      padding: 10px 20px; border-radius: 0 0 8px 8px; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 24px; padding: 18px 24px; border-bottom: 1px solid var(--border);
+    }
+    .top .home { color: var(--text); font-weight: 800; text-decoration: none; padding: 4px 0; display: inline-block; }
+    .top .home:hover { text-decoration: underline; }
+    .docsnav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .docsnav a { display: inline-block; padding: 4px 0; }
+    .docsnav a[aria-current="page"] { color: var(--accent); font-weight: 600; text-decoration: none; }
+    main { max-width: 820px; margin: 0 auto; padding: 16px 24px 56px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.2; margin: 28px 0 10px; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin: 40px 0 10px; }
+    h3 { font-size: 1.1rem; line-height: 1.3; margin: 30px 0 8px; }
+    .lede { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+    ul { padding-left: 1.2em; }
+    li { margin-bottom: 8px; }
+    pre {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55;
+    }
+    code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.92em; }
+    p code, li code { background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+    .claim { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 16px 0; }
+    .claim dt { color: var(--muted); }
+    .claim dd { margin: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .claim { grid-template-columns: 1fr; gap: 0; }
+      .claim dd { margin-bottom: 10px; }
+    }
+    .status {
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 14px 18px; margin: 24px 0; background: var(--panel);
+    }
+    .status p { margin: 6px 0; }
+    .brand { display: flex; gap: 20px; align-items: center; margin: 24px 0 4px; }
+    .brand img { width: 84px; height: 84px; }
+    .brand .thesis { font-size: 1.15rem; font-weight: 600; margin: 0; }
+    footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px;
+      padding: 28px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="home" href="/">George Véras Valentim</a>
+    <nav class="docsnav" aria-label="Acta documentation">
+        <a href="/acta/">Home</a>
+        <a href="/acta/learn.html">Get started</a>
+        <a href="/acta/reference.html">Reference</a>
+        <a href="/acta/spec.html" aria-current="page">Specification</a>
+        <a href="https://github.com/george-veras/acta">GitHub</a>
+    </nav>
+  </header>
+  <main id="content">
+<h1>Acta MCP Server: Build Specification</h1>
+<p>Status: build specification, December 2026. Companion to <a href="PROPOSAL.md">PROPOSAL.md</a>, which carries the design and its reasons. This document carries the construction: what the server is, piece by piece, and the order it is built in.</p>
+<h2>Purpose</h2>
+<p>Acta&#x27;s installable form is an MCP server. Any agent that speaks MCP (Claude Code, Claude, other vendors&#x27; agents) connects to it and coordinates with the rest of its team through one store, changed only by named transitions, with effects subscribed to slices of state. The server enforces the discipline, so the discipline no longer depends on the virtue of the operators.</p>
+<p>Thesis, unchanged: coordination is a function of the state, when the components interpret.</p>
+<h2>Architecture</h2>
+<p>One server process owns the store. State is divided into named slices. Every write is a transition: a named, validated operation applied through a single commit queue, appended to an append-only log, and assigned the next state version. After each commit, the effects subscribed to the changed slices run, once per version. There is no other write path.</p>
+<h3>The store</h3>
+<ul>
+<li>Slices are declared in configuration: a name, a JSON schema for its content, and its initial value.</li>
+<li>The store is a single file (JSONL log plus snapshot) in v0; SQLite is the named successor when a real workload asks for it. One writer: the server process. The single commit point is literal, not a metaphor.</li>
+</ul>
+<h3>Transitions</h3>
+<ul>
+<li>A transition is declared with: a name, the slice it writes, an input schema, the seats allowed to call it, and an optional guard (a precondition over the current slice value).</li>
+<li>Through MCP, each transition is exposed as a tool. Calling the tool proposes the transition: the server validates the seat, the schema and the guard, then serializes it through the commit queue. A rejected call returns the reason as data, never a silent failure.</li>
+<li>Every committed transition is a log record: <code>{ seq, version, at, seat, transition, slice, payload, baseVersion }</code>.</li>
+</ul>
+<h3>Reads</h3>
+<ul>
+<li>Slices are exposed as MCP resources (<code>acta://state/&lt;slice&gt;</code>), each read stamped with the state version it reflects. An agent never asks another agent how things are; it reads the slice.</li>
+</ul>
+<h3>Effects</h3>
+<ul>
+<li>An effect is declared server-side, in the server&#x27;s configuration code, not over MCP: the slice it reads, the work it depends on (named beside the work, per the proposal), and its handler.</li>
+<li>Execution semantics: after commit, once per state version, over at-least-once delivery, with the idempotency key <code>(effect, version)</code>. An effect&#x27;s output is itself a transition, called through the same commit path. An effect&#x27;s failure is a transition too: the failure enters the state, where other effects and seats can see it.</li>
+<li>Effects run in the server process in v0 (handlers are local modules). Remote effects are an open question in PROPOSAL.md, not a v0 feature.</li>
+</ul>
+<h3>Deadlines</h3>
+<ul>
+<li>A transition may carry a deadline registration: at commit time, the server records a deadline (an instant and the transition to write if it passes unfulfilled). When the instant passes, the server itself commits the expiry transition. An absence becomes a fact in the state, with its own transition, never a silence that a poller must interpret.</li>
+</ul>
+<h3>Seats</h3>
+<ul>
+<li>A seat is a named caller identity with a manifest: the transitions it may emit and the slices it may read. Each seat authenticates with its own token; the server refuses calls outside the manifest.</li>
+<li>A human is a seat like any other, with one declared difference: a human seat&#x27;s work has no bounded execution time, so work waiting on a human is a state with its own deadline, never an invisible wait.</li>
+</ul>
+<h3>The log and replay</h3>
+<ul>
+<li>The log is append-only. A CLI (<code>acta replay</code>) folds the log from any snapshot and prints the state at any version, for audit and for debugging a team after the fact.</li>
+<li><code>acta inspect</code> prints the current version, the slices, the registered transitions, effects and seats, and the last N log records.</li>
+</ul>
+<h2>Configuration shape (code-first, TypeScript)</h2>
+<pre><code>
+import { defineActa } from &quot;@acta/server&quot;;
+
+export default defineActa({
+  slices: {
+    queue: { schema: QueueState, initial: { fronts: [] } },
+    pulse: { schema: PulseState, initial: {} },
+  },
+  transitions: {
+    deposit: { slice: &quot;queue&quot;, seats: [&quot;builder&quot;], input: DepositInput },
+    land:    { slice: &quot;queue&quot;, seats: [&quot;coordinator&quot;], input: LandInput },
+    stop:    { slice: &quot;pulse&quot;, seats: [&quot;watcher&quot;, &quot;coordinator&quot;], input: StopInput },
+  },
+  effects: [
+    { reads: &quot;queue&quot;, after: [&quot;deposit&quot;], run: verifyDeposit },
+  ],
+  seats: {
+    builder:     { token: env(&quot;ACTA_SEAT_BUILDER&quot;) },
+    coordinator: { token: env(&quot;ACTA_SEAT_COORDINATOR&quot;) },
+    watcher:     { token: env(&quot;ACTA_SEAT_WATCHER&quot;) },
+  },
+});
+</code></pre>
+<p>The names in this sketch are the reference operation&#x27;s own vocabulary, as an example. A team&#x27;s domain names its own transitions; Acta supplies the mechanics.</p>
+<h2>Transports</h2>
+<ul>
+<li>v0: stdio, the transport every MCP client already speaks.</li>
+<li>Second: streamable HTTP, for teams whose agents run in different processes and machines. The commit point stays one server either way.</li>
+</ul>
+<h2>Build order</h2>
+<ul>
+<li><strong>S1, core:</strong> store, commit queue, transition registry, log, replay and inspect CLI. Acceptance: the configuration sketch above runs; two scripted callers commit transitions concurrently and the log shows them serialized, each with its version; replay reproduces the state at any version.</li>
+<li><strong>S2, MCP surface:</strong> transitions as tools, slices as resources, over stdio. Acceptance: Claude Code connects, reads a slice with its version stamp, calls a transition, and a second client sees the new version on its next read.</li>
+<li><strong>S3, effects:</strong> subscriptions by slice, once per version with idempotency keys, effect output and effect failure as transitions. Acceptance: the deposit example: a deposit transition fires the verification effect exactly once per version, and a forced effect failure appears in the state as a failure transition.</li>
+<li><strong>S4, seats and deadlines:</strong> manifests enforced, deadline registration and expiry transitions. Acceptance: a call outside a seat&#x27;s manifest is refused with the reason; a deadline passing without its deposit writes the expiry transition by itself.</li>
+<li><strong>S5, first real user:</strong> the Mandato reference operation&#x27;s launcher hook writes its deposit through the server, and the verification effect replaces the clock-scheduled watchdog for that deposit. Acceptance: a live build session&#x27;s deposit is verified in minutes from the event, with the deadline transition standing as the only clock in the path.</li>
+<li><strong>S6, public demo and v0.1:</strong> a five-minute demo, two agents and one shared bug, the scenario the field keeps describing without a mechanism; npm publication as v0.1 with the demo in the README.</li>
+</ul>
+<h2>Non-goals for v0</h2>
+<ul>
+<li>No multi-writer distribution. One commit point is the thesis, not a limitation to apologize for.</li>
+<li>No user interface. The state is the interface; clients already render resources.</li>
+<li>No exactly-once guarantee across a server crash mid-effect beyond the idempotency key discipline: at-least-once delivery, once-per-version effect bookkeeping, and failures written back as state.</li>
+<li>No remote effect handlers, no plugin marketplace, no hosted service.</li>
+</ul>
+<h2>Carried open questions</h2>
+<p>From PROPOSAL.md, unchanged: effect ordering when several effects read the same slice; slice granularity guidance; exactly-once across mid-effect crashes; how a human seat&#x27;s silence deadline is set without becoming a nagging machine. The build answers them in the order real use raises them, and each answer lands here as an amendment with its case.</p>
+<h2>Construction notes (amendments from the build)</h2>
+<ul>
+<li><strong>S1 (2026-12-05): the transition&#x27;s reducer is named <code>apply</code>.</strong> The configuration sketch above declares a transition&#x27;s name, slice, seats and input schema, but does not say who computes the slice&#x27;s next value. The build names that piece: every transition declaration carries <code>apply(current, payload)</code>, a pure function returning the next slice value. The commit path validates the result against the slice schema before committing; an invalid result is a refusal, returned as data. There is still no other write path.</li>
+<li><strong>S3 (2026-12-05): the effect declaration, completed.</strong> An effect declares <code>name</code> (its idempotency identity), <code>reads</code> (the slice it subscribes to), optional <code>after</code> (only these transitions trigger it), <code>seat</code> (the seat its emitted transitions are proposed as), optional <code>failureTransition</code>, and <code>run</code>. Bookkeeping for the (effect, version) keys persists beside the log (<code>&lt;log&gt;.effects.json</code>), so a restart never re-runs a completed pair, and versions committed before a crash, or before the effect existed, are caught up at boot: at-least-once, made safe by the keys. A failure is committed through the declared <code>failureTransition</code> with payload <code>{ effect, version, error }</code>; if even that commit is refused, the bookkeeping entry is the failure&#x27;s record. One guard the sketch did not anticipate: an unbroken cascade of effects retriggering each other is capped at 64 runs, and anything past the cap is recorded as failed with the cap as its reason, never silently dropped.</li>
+<li><strong>S4 (2026-12-05): seat manifests, tokens, and the deadline registry.</strong> A seat declaration may now carry a <code>token</code> and a <code>manifest</code> (the transitions that seat may ever emit). A proposal as a tokened seat must present the token (the MCP server presents <code>ACTA_SEAT_TOKEN</code>), and a proposal outside the manifest is refused with the reason, even where the transition itself would allow the seat; <code>defineActa</code> rejects a manifest that promises a transition which does not allow the seat. A deadline is registered at runtime against the current version: it names the awaited transition, an optional <code>matchPayload</code> subset the awaited record&#x27;s payload must carry (one front&#x27;s deposit does not satisfy another front&#x27;s deadline), the expiry transition and the seat that emits it. Satisfaction is derived from the log, so it survives restarts with no bookkeeping to trust; the registry itself persists beside the log (<code>&lt;log&gt;.deadlines.json</code>). The server&#x27;s one clock act is explicit: <code>checkDeadlines()</code>, called by the embedder on its own cadence, writes each due, unsatisfied deadline&#x27;s expiry through the commit queue, exactly once; a refused expiry stays open and is retried at the next check, in the open.</li>
+</ul>
+    <div class="status">
+      <p>The canonical text of this specification lives in the repository at
+      <a href="https://github.com/george-veras/acta/blob/main/SPEC.md">github.com/george-veras/acta/SPEC.md</a>,
+      where the build amends it. This page is a reading copy.</p>
+    </div>
+
+  </main>
+  <footer>
+    <span>Acta is built in the open by George Véras Valentim · MIT licensed</span>
+    <a href="https://github.com/george-veras/acta">GitHub</a>
+    <a href="/the-state-is-the-body.html">The state is the body (the essay)</a>
+  </footer>
+</body>
+</html>
