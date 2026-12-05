@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha equipe de agentes roda como um app React, e o estado é o corpo · George Véras Valentim</title>
+  <meta name="description" content="Uma operação de software de uma pessoa só, conduzida por uma equipe de agentes, travou nas próprias frases. O conserto foi a lição mais antiga do React, mais cinco leis para sistemas cujos componentes sabem ler.">
+  <meta name="author" content="George Véras Valentim">
+  <link rel="canonical" href="https://georgeveras.com/the-state-is-the-body-pt.html">
+  <link rel="alternate" hreflang="en" href="https://georgeveras.com/the-state-is-the-body.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://georgeveras.com/the-state-is-the-body-pt.html">
+  <link rel="alternate" hreflang="fr" href="https://georgeveras.com/the-state-is-the-body-fr.html">
+  <link rel="alternate" hreflang="x-default" href="https://georgeveras.com/the-state-is-the-body.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120; --border: #1e3a5f; --text: #e8eef8; --muted: #8a9fbe;
+      --link: #7eb8ff; --accent: #00d4b4; --btn-a: #3b6fe0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 16px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif; line-height: 1.7;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    :focus:not(:focus-visible) { outline: none; }
+    #content:focus { outline: none; }
+
+    .skip-link {
+      position: absolute; top: -100%; left: 16px; z-index: 10;
+      background: var(--btn-a); color: #fff; font-weight: 700;
+      padding: 10px 20px; border-radius: 0 0 8px 8px; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+
+    .top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 24px; padding: 18px 24px; border-bottom: 1px solid var(--border);
+    }
+    .top .home { color: var(--text); font-weight: 800; text-decoration: none; padding: 4px 0; display: inline-block; }
+    .top .home:hover { text-decoration: underline; }
+    .langs { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .langs a { display: inline-block; padding: 4px 0; }
+
+    main { max-width: 760px; margin: 0 auto; padding: 16px 24px 56px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.2; margin: 28px 0 10px; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin: 40px 0 10px; }
+    h3 { font-size: 1.1rem; line-height: 1.3; margin: 30px 0 8px; }
+    .lede { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+    ul { padding-left: 1.2em; }
+    li { margin-bottom: 8px; }
+    section + section { border-top: 1px solid var(--border); margin-top: 60px; }
+
+    .claim { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 16px 0; }
+    .claim dt { color: var(--muted); }
+    .claim dd { margin: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .claim { grid-template-columns: 1fr; gap: 0; }
+      .claim dd { margin-bottom: 10px; }
+    }
+    .badge-note { display: flex; gap: 16px; align-items: flex-start; margin: 18px 0; }
+    .badge-note p { margin: 0; color: var(--muted); }
+    .badge { flex-shrink: 0; line-height: 0; }
+
+    footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px;
+      padding: 28px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
+    }
+    .site-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; }
+    .site-pages a { display: inline-block; padding: 4px 0; }
+    .site-pages a[aria-current="page"] { color: var(--text); text-decoration: none; font-weight: 600; }
+      .byline { color: var(--muted); margin: 0 0 28px; }
+  </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MXNJD9K1XZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MXNJD9K1XZ');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zd827mbrl7");
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Ir para o conteúdo</a>
+
+<header class="top">
+  <a class="home" href="./">George Véras Valentim</a>
+  <nav class="langs" aria-label="Este artigo em outros idiomas">
+    <a href="the-state-is-the-body.html" lang="en">English</a>
+    <a href="the-state-is-the-body-fr.html" lang="fr">Français</a>
+    <a href="the-state-is-the-body-pt.html" lang="pt-BR" aria-current="page">Português</a>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+
+<article>
+  <h1>Minha equipe de agentes roda como um app React, e o estado é o corpo</h1>
+  <p class="byline">George Véras Valentim · 4 de dezembro de 2026 · Richmond, BC</p>
+<h2>A noite em que dois documentos corretos travaram um ao outro</h2>
+<p>Há poucas horas, um job de disparo único no meu sistema se recusou a rodar. Ele devia disparar uma sessão de construção. As instruções dele, que eu tinha escrito antes de existir uma parada de segurança, diziam que aquele disparo não era a resolução nomeada da parada. O registro da própria parada, escrito depois por uma vigia, dizia exatamente o contrário: aquele disparo era precisamente o que a limparia. O job obedeceu ao seu próprio texto e ficou parado. A parada só podia cair quando o disparo produzisse evidência. Cada lado esperava o outro, e os dois documentos estavam, nos seus próprios termos, corretos.</p>
+<p>Isso é uma espera circular, uma das quatro condições clássicas de Coffman para um deadlock, só que os recursos não eram travas. Eram frases.</p>
+<p>Eu conduzo uma operação de software de uma pessoa só. Uma equipe de agentes de IA constrói um produto real para mim dia e noite: sessões de construção escrevem código, passadas de supervisão conferem, uma vigia verifica cada depósito na fonte, e um painel renderiza a operação inteira para mim do jeito que um dashboard renderiza um app. Eu sou o único humano. Tudo se coordena por arquivos de estado compartilhados: um arquivo de pulso que guarda o estado vivo da operação, registros append-only, um cadastro de cada frente de trabalho e do seu estado. Trezentas e dez frentes até agora, cento e setenta e seis pousadas.</p>
+<p>Naquela noite eu entendi que eu não tinha construído uma equipe de agentes que conversam entre si. Eu tinha construído um app React cujos componentes, por acaso, são modelos de linguagem.</p>
+<h2>O mapeamento</h2>
+<p>No React, existe um estado só. Os componentes leem dele, a tela é uma função dele, e quando o estado muda, toda visão inscrita se atualiza. Componentes não guardam cópias privadas de fatos compartilhados, porque estado duplicado diverge. As mudanças entram por ações nomeadas, e os efeitos rodam depois do commit, reagindo a um estado que já pousou.</p>
+<p>A minha operação reinventou cada peça disso sem perceber:</p>
+<ul>
+<li>O arquivo de pulso é a store. Todo agente lê a verdade do mesmo lugar, e o painel que eu assisto é uma visão inscrita: ele renderiza o estado, nunca é uma segunda opinião sobre ele.</li>
+<li>Uma sessão de construção é um componente que trabalha sobre o estado e depois faz o commit: deposita um commit assinado, um pull request, um relatório. Nada conta até o depósito pousar. Trabalho, commit, reação, nessa ordem.</li>
+<li>As vigias e as passadas de supervisão são os efeitos. Elas rodam depois do commit, reagindo ao que o estado agora diz: verifica este depósito, reconta aqueles turnos, confere se a tela ainda combina com a store.</li>
+<li>O painel do dono é o render. Quando ele se desvia do estado, isso é um bug na visão, e o meu protocolo de inspeção noturna existe para apanhar exatamente isso: ler a tela como o dono a vê, confrontar cada seção com a fonte, reparar no mesmo ato.</li>
+</ul>
+<p>A arquitetura tem ancestrais e eu quero nomeá-los com respeito. Os sistemas de quadro-negro dos anos 1970, o Hearsay-II acima de todos, coordenavam módulos especialistas por uma estrutura compartilhada décadas antes de existirem modelos de linguagem, e trabalho recente reviveu o padrão para equipes de LLMs com esse nome. Flux e Redux formalizaram o fluxo unidirecional e a store única para interfaces. A coleção 12-factor agents pede o agente como um redutor sem estado. Arquiteturas de agentes com event sourcing fazem de um log append-only a verdade e de todo o resto uma projeção. Eu cheguei ao mesmo esqueleto pelo React, rodando o sistema, e não reivindico prioridade pelo esqueleto.</p>
+<p>O que eu não encontrei escrito em lugar nenhum é a disciplina que esse esqueleto exige quando os componentes sabem ler.</p>
+<h2>Os componentes interpretam, então o estado tem que ser rígido</h2>
+<p>Um componente React é determinístico. Dado o mesmo estado, ele renderiza a mesma árvore. Um agente de modelo de linguagem não é uma função nesse sentido: ele lê texto e interpreta, e a interpretação deriva. Cada falha que a minha operação sofreu em meses de rodagem remonta a esquecer isto. As leis abaixo estão escritas na ordem em que eu paguei por elas.</p>
+<p><strong>Lei 1: um fato, um lar.</strong> Um fato vive em exatamente um lugar autoritativo. Todo o resto aponta para ele e nunca o reescreve com as próprias palavras. O deadlock acima aconteceu porque o fato &quot;este disparo é a resolução da parada&quot; vivia em dois textos, e os dois textos divergiram. O conserto não foi escrever melhor. O conserto foi apagar a segunda cópia: os corpos dos jobs não carregam mais frase nenhuma sobre ser ou não ser uma resolução; na hora de disparar, o executor lê o campo de destrave da parada na store e compara identificadores.</p>
+<p><strong>Lei 2: obrigação é mecanismo, descrição é apoio.</strong> Algumas coisas num sistema têm que acontecer: todo depósito é verificado, toda espera é nomeada, toda parada tem um destrave. Se uma obrigação depende de alguém ler a descrição certa no momento certo e interpretá-la corretamente, ela vai falhar em silêncio. Um dos meus bloqueios de admissão ficou de pé por dez horas depois de a sua entrega já ter sido verificada, porque nenhuma linha do registro nomeava aquela entrega na forma que a vigia lê. Obrigações, na minha operação, são mecanismos: uma vigia de verificação é armada no mesmo ato de cada lançamento, por construção, de modo que o momento da verificação chega quer alguém se lembre dele, quer não. Descrições são para trabalho de julgamento, onde um leitor deve pesar e decidir. Confundir as duas categorias é o erro mais caro que eu conheço neste campo.</p>
+<p><strong>Lei 3: nunca confie num número autorrelatado.</strong> Uma sessão de construção relatou uma vez 24 rondas de trabalho, em prosa limpa e confiante. A contagem mecânica da transcrição dela era 49. A sessão não estava mentindo; ela contava uma unidade diferente e a relatava como se fosse a mesma. Desde então, toda quantidade que importa é contada por um instrumento, nunca declarada pelo trabalhador: os turnos são contados das transcrições por uma regra fixa, os tokens são somados da mesma fonte, e a calibração compara o instrumento com o preço que eu fixei antes de o trabalho começar. Uma descrição, por melhor que seja, é uma afirmação. O instrumento é a evidência.</p>
+<p><strong>Lei 4: a visão não é o estado.</strong> O meu painel já me vendeu estado velho mais de uma vez: uma seção afirmando que uma sessão estava produzindo onze minutos depois de ela ter terminado, um disco um gigabyte mais saudável que a contagem da própria máquina. Nas duas vezes, o estado estava bem e o render estava mentindo. O protocolo que saiu disso é chato e total: inspeções agendadas que leem o painel como o dono o vê, confrontam cada seção com a fonte da verdade e reparam no mesmo ato. Em termos de React, eu construí um laço de reconciliação para o meu próprio dashboard, porque uma visão inscrita que ninguém reconcilia vai, cedo ou tarde, mentir com a cara limpa.</p>
+<p><strong>Lei 5: a precedência é declarada antes do conflito.</strong> Quando dois textos discordam, alguém tem que vencer pela regra, não pelo volume. O Direito declara isto há séculos com a hierarquia das normas. A resposta a incidentes declara isto com um comandante nomeado. A minha operação declara isto numa linha: em contradição entre as instruções de um job e a store, a store vence, a contradição fica registrada no ato, e quando a própria store não resolve, uma autoridade nomeada fora do laço quebra a espera e a quebra é escrita no registro. Prevenção de deadlock não é uma técnica. É uma constituição.</p>
+<p><strong>A lei acima das leis:</strong> quanto mais interpretativo o componente, mais rígido tem que ser o estado compartilhado. Os sistemas clássicos podiam se dar ao luxo de prosa na coordenação porque os componentes deles não liam. Os meus não fazem outra coisa. Então o estado que os meus agentes compartilham é guardado em campos rígidos com vocabulários fechados, contadores mecânicos, destraves nomeados e carimbos de expiração, e a interpretação é empurrada para as bordas, para os assentos onde julgamento é o trabalho de verdade: revisar, regular, decidir o que merece existir. Rigidez no corpo é o que compra liberdade nas cabeças.</p>
+<h2>O que isto é, e o que isto não é</h2>
+<p>Isto é uma síntese de praticante a partir de um sistema rodando, oferecida com os seus recibos: o deadlock, o bloqueio de dez horas, o 24 que era 49. Não é uma reivindicação de descoberta sobre estado compartilhado, que é mais velho que eu, e não é um framework. É um conjunto de leis que eu entregaria a qualquer pessoa prestes a deixar modelos de linguagem se coordenarem por estado compartilhado esperando que a coordenação sobreviva ao contato com a realidade.</p>
+<p>Eu mantenho o documento de trabalho público, com as leis, os casos de falha à medida que se acumulam, e as emendas à medida que o sistema me ensina outras. Correções e contraexemplos são bem-vindos; o repositório é o lugar comum, e cada lei nele carrega o incidente que a pagou.</p>
+<p><em>George Véras Valentim, Richmond, BC. Construtor do Mandato, uma operação de uma pessoa conduzida com uma equipe de agentes.</em></p>
+</article>
+
+</main>
+
+<footer>
+  <a class="badge" href="https://www.w3.org/WAI/WCAG2AA-Conformance" title="Explanation of WCAG 2 Level AA conformance"><img height="31" width="88" src="wcag2.2AA.svg" alt="Level AA conformance, W3C Web Content Accessibility Guidelines 2.2"></a>
+  <nav class="site-pages" aria-label="Site pages">
+    <a href="./">Portfolio</a>
+    <a href="resume.html">Résumé</a>
+    <a href="accessibility.html">Accessibility statement</a>
+    <a href="the-state-is-the-body-pt.html" aria-current="page">O estado é o corpo</a>
+  </nav>
+</footer>
+
+</body>
+</html>

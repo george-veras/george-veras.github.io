@@ -46,4 +46,26 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://georgeveras.com/the-state-is-the-body.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://georgeveras.com/the-state-is-the-body.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://georgeveras.com/the-state-is-the-body.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://georgeveras.com/the-state-is-the-body-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://georgeveras.com/the-state-is-the-body-fr.html"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://georgeveras.com/the-state-is-the-body-pt.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://georgeveras.com/the-state-is-the-body-fr.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

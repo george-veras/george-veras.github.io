@@ -13,6 +13,10 @@
 - [CV en français](https://georgeveras.com/george-veras-valentim-resume-fr-2026-11-10.pdf)
 - [Currículo em português](https://georgeveras.com/george-veras-valentim-curriculo-pt-2026-11-10.pdf)
 
+## Writing
+
+- [The state is the body](https://georgeveras.com/the-state-is-the-body.html): essay, in English, on running a one-person software operation with an agent team coordinated through shared state, and the field laws it produced. Also in [Portuguese](https://georgeveras.com/the-state-is-the-body-pt.html) and [French](https://georgeveras.com/the-state-is-the-body-fr.html).
+
 ## Projects
 
 - [qredential](https://github.com/george-veras/qredential): his open-source project for offline QR credential verification, revisiting in the open, on the current standard, the officer-side verification problem he first solved for Brazil's digital driver's license.
