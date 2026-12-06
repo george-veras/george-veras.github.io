@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Migrating from chaos to Acta · Acta</title>
+  <meta name="description" content="How an agent operation migrates from scattered state to Acta: inventory, one slice and one deposit, effects and deadlines, seats and manifests, views that subscribe.">
+  <meta name="author" content="George Véras Valentim">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120; --border: #1e3a5f; --text: #e8eef8; --muted: #8a9fbe;
+      --link: #7eb8ff; --accent: #00d4b4; --btn-a: #3b6fe0; --panel: #0d1526;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 16px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif; line-height: 1.7;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    :focus:not(:focus-visible) { outline: none; }
+    .skip-link {
+      position: absolute; top: -100%; left: 16px; z-index: 10;
+      background: var(--btn-a); color: #fff; font-weight: 700;
+      padding: 10px 20px; border-radius: 0 0 8px 8px; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 24px; padding: 18px 24px; border-bottom: 1px solid var(--border);
+    }
+    .top .home { color: var(--text); font-weight: 800; text-decoration: none; padding: 4px 0; display: inline-block; }
+    .top .home:hover { text-decoration: underline; }
+    .docsnav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .docsnav a { display: inline-block; padding: 4px 0; }
+    .docsnav a[aria-current="page"] { color: var(--accent); font-weight: 600; text-decoration: none; }
+    main { max-width: 820px; margin: 0 auto; padding: 16px 24px 56px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.2; margin: 28px 0 10px; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin: 40px 0 10px; }
+    h3 { font-size: 1.1rem; line-height: 1.3; margin: 30px 0 8px; }
+    .lede { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+    ul { padding-left: 1.2em; }
+    li { margin-bottom: 8px; }
+    pre {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55;
+    }
+    code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.92em; }
+    p code, li code { background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+    .claim { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 16px 0; }
+    .claim dt { color: var(--muted); }
+    .claim dd { margin: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .claim { grid-template-columns: 1fr; gap: 0; }
+      .claim dd { margin-bottom: 10px; }
+    }
+    .status {
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 14px 18px; margin: 24px 0; background: var(--panel);
+    }
+    .status p { margin: 6px 0; }
+    .brand { display: flex; gap: 20px; align-items: center; margin: 24px 0 4px; }
+    .brand img { width: 84px; height: 84px; }
+    .brand .thesis { font-size: 1.15rem; font-weight: 600; margin: 0; }
+    footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px;
+      padding: 28px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MXNJD9K1XZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MXNJD9K1XZ');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zd827mbrl7");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="home" href="https://georgeveras.com/">George Véras Valentim</a>
+    <nav class="docsnav" aria-label="Acta documentation">
+        <a href="/">Home</a>
+        <a href="/learn.html">Get started</a>
+        <a href="/migrate.html" aria-current="page">Migration</a>
+        <a href="/reference.html">Reference</a>
+        <a href="/spec.html">Specification</a>
+        <a href="https://github.com/george-veras/acta">GitHub</a>
+    </nav>
+  </header>
+  <main id="content">
+    <h1>Migrating from chaos to Acta</h1>
+    <p class="lede">You do not migrate the agents. You migrate the state. The agents keep
+    doing what they do; what changes is where the facts live. Migration to Acta is moving
+    the truth, one slice at a time, out of chat threads, files and agent memory into one
+    store with named transitions. There is no big-bang version of this that works, and
+    none is required: every stage below is worth having on its own, and each one leaves
+    the operation strictly less chaotic than it found it.</p>
+
+    <h2>What chaos looks like, before you start</h2>
+    <p>Most agent operations run on state that lives wherever it happened to land: a
+    decision in a chat thread, a status in one agent's memory, a number an agent reported
+    about itself that nobody can check. The failures repeat in recognizable shapes. Two
+    agents start the same work because neither can see the other's claim. A handoff is
+    lost because it was a message, not a record. Verification runs on a clock, polling for
+    a result that announced itself to no one. A dashboard shows a number the underlying
+    state stopped agreeing with an hour ago. The field essay
+    <a href="https://georgeveras.com/the-state-is-the-body.html">The state is the body</a>
+    names these as laws, each with the incident that taught it. If your operation has two
+    or three of these shapes, it has something to migrate.</p>
+
+    <h2>Stage 0: inventory</h2>
+    <p>Before any code, write down where each shared fact currently lives and which
+    coordination failures keep recurring. One line per fact: its subject, its current
+    home, and who writes it. One line per failure: what happened, and what it cost. This
+    inventory is the migration plan; everything after it is execution. The stage is done
+    when every repeated failure has a name and every shared fact has a named current
+    home, including the embarrassing ones in somebody's head.</p>
+
+    <h2>Stage 1: one slice, one deposit</h2>
+    <p>Pick the shared fact that hurts most, usually the work queue or the state of
+    in-flight work, and give it one slice. Declare one transition that writes it, the
+    deposit, with a guard that refuses a duplicate. Then change exactly one thing in the
+    existing operation: the exit path of whatever finishes the work now writes the
+    deposit. Nothing else about the agents changes.</p>
+    <pre><code>node src/cli.ts call --config ./operation.ts --log ./operation.jsonl \
+  --seat launcher --transition deposit \
+  --payload '{"session":"front-12","report":"./front-12-report.md","head":"&lt;sha&gt;"}' \
+  --await verified,verificationFailed</code></pre>
+    <p>The one-shot client exists for this stage: any wrapper, launcher or script that
+    can run a command can deposit, so no agent needs to be rewritten or taught a new
+    protocol first. The stage is done when the question "what happened?" is answered by
+    <code>acta inspect</code> and <code>acta replay</code> reading the log, not by
+    reconstructing it from memory and messages.</p>
+
+    <h2>Stage 2: obligations become effects and deadlines</h2>
+    <p>Now replace the reminders. Every "do not forget to check" and every polling loop
+    becomes an effect subscribed to the transition it cares about: the verification of a
+    deposit, for example, is an effect that runs because the deposit committed, and
+    writes its verdict as its own transition. Every expected event that might never
+    happen becomes a registered deadline: registered when the work starts, satisfied by
+    the deposit itself, and writing its expiry transition when the due time passes
+    without it.</p>
+    <pre><code>node src/cli.ts deadline --config ./operation.ts --log ./operation.jsonl \
+  --name front-12-deposit --due 2026-12-07T17:00:00Z --awaiting deposit \
+  --match session=front-12 --expiry depositMissed --seat watcher
+node src/cli.ts check-deadlines --config ./operation.ts --log ./operation.jsonl</code></pre>
+    <p>The rule is the second law: obligation is mechanism, description is support. A
+    step carried by a sentence in a prompt is not carried. The stage is done when no
+    coordination step depends on an agent remembering it, and the absence of a deposit
+    is itself a fact in the log.</p>
+
+    <h2>Stage 3: seats and manifests</h2>
+    <p>Give every writer a seat, and narrow each seat with a manifest: the transitions
+    that seat may ever emit. In a chaotic operation any agent can write anything, which
+    is most of what chaos is. Under a manifest, an out-of-scope write comes back as a
+    refusal with the reason, returned as data. Refusals are diagnostic gold: they show
+    you the writes your operation was attempting that you never saw before. The stage is
+    done when every writer has a seat, every seat has a manifest, and you have read at
+    least one refusal you did not expect.</p>
+
+    <h2>Stage 4: views subscribe</h2>
+    <p>Dashboards, summaries and status pages stop sweeping the world and recomputing
+    it on their own clocks. Each view renders the latest transition of the slices it
+    shows, stamped with the instant that transition was written. The rule is the fourth
+    law: the view is not the state. When a view and the log disagree, the log wins, and
+    the disagreement is a defect of the view, named as such, never a mystery. The stage
+    is done when no view holds a number it cannot trace to a transition.</p>
+
+    <h2>Stage 5: spread, slice by slice</h2>
+    <p>From here the migration is repetition, not invention. Each new domain of the
+    operation enters as configuration: slices, transitions, effects, seats. Agents stay
+    as they are; the state gets more honest around them. Two scope notes, stated plainly
+    because Acta states its limits in the open: the current build is one store with a
+    single commit queue per operation, and distribution across machines is a non-goal of
+    this version (see the <a href="/spec.html">Specification</a>). Most chaotic
+    operations are single-operation long before they are distributed, and the discipline
+    is the part that was missing.</p>
+
+    <h2>What not to do</h2>
+    <ul>
+      <li><strong>Do not rewrite the agents first.</strong> The agents are not the
+      problem; the state they share is. A rewritten agent writing to the same scattered
+      state reproduces the same chaos with newer code.</li>
+      <li><strong>Do not model the whole operation up front.</strong> Slice granularity
+      is discovered by migrating the slice that hurts, not by designing the final schema
+      in advance. A model of everything, built before the first deposit, will be wrong
+      in the places that matter.</li>
+      <li><strong>Do not start with the dashboard.</strong> A beautiful view over
+      scattered state is the most expensive form of the original problem: it makes the
+      chaos look governed. Migrate the state first; the view becomes almost free
+      afterwards, because it only renders transitions.</li>
+    </ul>
+
+    <h2>The receipt</h2>
+    <p>This path is not hypothetical. Acta was extracted from a running operation, a
+    one-person agent team building a product, which migrated in this order without
+    calling it a migration: one home per fact in the records, named waits, verification
+    turned into an effect subscribed to the deposit, and only then the framework. Acta's
+    first real user is that same operation: its launcher now runs each session inside a
+    wrapper whose exit path deposits through the server, a verification effect writes
+    the verdict, and a registered deadline turns a missing deposit into a transition.
+    The migration there is still in its named transition period, with the old clock
+    watchdog standing by as backstop until the deposits prove the hook one by one. That
+    honesty is part of the method: a stage is claimed when the state proves it, not
+    when the intention is announced.</p>
+
+    <h2>Where to go next</h2>
+    <ul>
+      <li><a href="/learn.html">Get started</a>: clone, run the demo, write your first configuration.</li>
+      <li><a href="/reference.html">Reference</a>: the configuration surface, piece by piece.</li>
+      <li><a href="/spec.html">Specification</a>: the design Acta follows, including its non-goals.</li>
+      <li><a href="https://georgeveras.com/the-state-is-the-body.html">The state is the body</a>: the field essay, with the incidents behind every law.</li>
+    </ul>
+  </main>
+  <footer>
+    <span>Acta is built in the open by George Véras Valentim · MIT licensed</span>
+    <a href="https://github.com/george-veras/acta">GitHub</a>
+    <a href="https://georgeveras.com/the-state-is-the-body.html">The state is the body (the essay)</a>
+  </footer>
+</body>
+</html>
