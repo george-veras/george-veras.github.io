@@ -134,6 +134,15 @@ builder deposit gamma -&gt; "v4"
     queue, each with its own version. Nobody asked anybody how things were going. They
     read the state, or they wrote a transition.</p>
 
+    <h2>The two-agents demo</h2>
+    <pre><code>node examples/two-agents.ts</code></pre>
+    <p>Two builder agents reach for the same bug in the same tick. The commit queue
+    serializes their claims: one commits, the other returns as a refusal with its
+    reason, as data, and the loser takes the next bug instead of duplicating the work.
+    Fixes are deposits, and a subscribed effect verifies each one, rejecting a patch
+    whose head does not match its deposit before a corrected fix lands. The demo runs
+    in about a second and prints the full log as its receipt.</p>
+
     <h2>Your first configuration</h2>
     <p>A configuration declares slices, transitions and seats. This is the deposit
     transition from the runnable sketch in <code>examples/sketch.ts</code>:</p>
