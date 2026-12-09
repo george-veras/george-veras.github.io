@@ -67,6 +67,20 @@
     .brand { display: flex; gap: 20px; align-items: center; margin: 24px 0 4px; }
     .brand img { width: 84px; height: 84px; }
     .brand .thesis { font-size: 1.15rem; font-weight: 600; margin: 0; }
+    .film { margin: 28px 0 8px; }
+    .film-frame { position: relative; }
+    .film video {
+      display: block; width: 100%; height: auto; background: #000;
+      border: 1px solid var(--border); border-radius: 8px;
+    }
+    .film figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; }
+    .film-sound {
+      position: absolute; right: 12px; bottom: 12px;
+      background: rgba(11, 17, 32, 0.85); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font: inherit; font-size: 0.85rem; cursor: pointer;
+    }
+    .film-sound:hover { border-color: var(--accent); }
     footer {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px;
       padding: 28px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
@@ -116,6 +130,20 @@
     scope, and deadlines that write themselves into the state. If several agents work on the
     same thing, their coordination should not live in their messages to each other. It should
     live in a state none of them can quietly rewrite.</p>
+
+    <figure class="film">
+      <div class="film-frame">
+        <video id="acta-film" autoplay muted loop playsinline preload="metadata"
+          poster="/film/acta-landing-film-poster.png" src="/film/acta-landing-film.mp4"
+          aria-label="The Acta film: agents colliding over shared state, then coordinating through one append-only log"></video>
+        <button type="button" class="film-sound" id="acta-film-sound" aria-pressed="false"
+          aria-controls="acta-film">Turn sound on</button>
+      </div>
+      <figcaption>The film, in thirty-eight seconds: agents collide over one shared state,
+      then coordinate through a single log whose deposits are verified before the state
+      moves. The log entries in the film are real, from a running operation. It plays
+      muted; the button turns its music on.</figcaption>
+    </figure>
 
     <div class="status">
       <p><strong>Status: pre-release, built in the open.</strong> The core store, the MCP
@@ -196,5 +224,18 @@
     <a href="https://github.com/george-veras/acta">GitHub</a>
     <a href="https://georgeveras.com/the-state-is-the-body.html">The state is the body (the essay)</a>
   </footer>
+  <script>
+    (function () {
+      var video = document.getElementById('acta-film');
+      var button = document.getElementById('acta-film-sound');
+      if (!video || !button) return;
+      button.addEventListener('click', function () {
+        video.muted = !video.muted;
+        if (!video.muted) { video.play(); }
+        button.textContent = video.muted ? 'Turn sound on' : 'Turn sound off';
+        button.setAttribute('aria-pressed', String(!video.muted));
+      });
+    })();
+  </script>
 </body>
 </html>
