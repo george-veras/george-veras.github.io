@@ -1,0 +1,94 @@
+# georgeveras.com: Caddyfile for the Fly.io origin.
+#
+# The Fly Proxy terminates TLS in front of this container and forwards plain
+# HTTP to port 8080, so this config listens on :8080 only and makes no
+# certificate decisions of its own (no automatic HTTPS here).
+#
+# The access log is the analytics source of truth: every request, humans and
+# bots alike, is appended as one JSON object per line to /data/requests.log
+# on the persistent volume. See README.md for the field map, including which
+# header carries the real visitor IP in each topology (Cf-Connecting-Ip when
+# Cloudflare is in front, Fly-Client-Ip when it is not).
+
+(accesslog) {
+	log {
+		output file /data/requests.log {
+			roll_size 10mb
+			roll_keep 10
+			roll_keep_for 720h
+		}
+		format json
+	}
+}
+
+:8080 {
+	root * /srv
+
+	encode zstd gzip
+
+	# Marks responses as served by this origin. The deploy runbook uses it
+	# to prove a request reached Fly and not the old GitHub Pages origin.
+	header X-Served-By georgeveras-fly
+
+	# CV downloads carry their version in the filename. The old unversioned
+	# paths redirect permanently to the versioned file, so links already
+	# spread keep working and every download in the log names the exact
+	# revision fetched.
+	redir /george-veras-valentim-resume.pdf /george-veras-valentim-resume-2026-11-13.pdf permanent
+	redir /george-veras-valentim-resume-2026-11-10.pdf /george-veras-valentim-resume-2026-11-13.pdf permanent
+	redir /george-veras-valentim-curriculo-pt.pdf /george-veras-valentim-curriculo-pt-2026-11-10.pdf permanent
+	redir /george-veras-valentim-resume-fr.pdf /george-veras-valentim-resume-fr-2026-11-10.pdf permanent
+
+	# Acta moved to its own domain on 2026-12-05. The /acta paths on this
+	# host redirect permanently to the same page at acta.works, so links
+	# already spread keep working. handle_path strips the /acta prefix at
+	# routing time, before this route's try_files can rewrite the path.
+	handle_path /acta/* {
+		redir https://acta.works{uri} permanent
+	}
+	redir /acta https://acta.works/ permanent
+
+	# Everything else on this host is the portfolio site. Match GitHub
+	# Pages behaviour: /resume serves resume.html, and a directory serves
+	# its index.html. Anything else is a real 404. The file serving lives
+	# in its own handle so the Acta redirect above matches the original
+	# path, before any try_files rewrite.
+	@main not path /acta /acta/*
+	handle @main {
+		try_files {path} {path}.html {path}/index.html
+		file_server
+	}
+
+	import accesslog
+}
+
+# GitHub Pages redirects www to the apex today; keep that behaviour. The
+# redirect itself is logged too, so www visits are not lost from the record.
+http://www.georgeveras.com:8080 {
+	import accesslog
+
+	redir https://georgeveras.com{uri} permanent
+}
+
+# Acta's own home since 2026-12-05: the docs site, served from the acta
+# folder at this host's root. Same origin, same log, same served-by mark.
+http://acta.works:8080 {
+	root * /srv/acta
+
+	try_files {path} {path}.html {path}/index.html
+
+	encode zstd gzip
+
+	header X-Served-By georgeveras-fly
+
+	import accesslog
+
+	file_server
+}
+
+# www.acta.works follows the georgeveras.com pattern: straight to the apex.
+http://www.acta.works:8080 {
+	import accesslog
+
+	redir https://acta.works{uri} permanent
+}

@@ -1,0 +1,35 @@
+# georgeveras.com origin on Fly.io.
+#
+# This repo deploys itself: a push to main runs the GitHub Actions workflow
+# in .github/workflows/deploy.yml, which builds the Dockerfile here and
+# ships it to this app with a deploy token scoped to this app alone. The
+# same container also serves acta.works from the acta/ folder (see the
+# Caddyfile), exactly as the old manual package did.
+app = "georgeveras-site"
+
+# Seattle: the Fly region closest to Richmond, BC. The volume must be created
+# in this same region (see README.md).
+primary_region = "sjc"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # The origin must stay up: a stopped machine serves nothing and logs
+  # nothing, which defeats the point of owning the access log.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+
+# Persistent volume holding the JSON access log (/data/requests.log), the
+# analytics source of truth. Create it before the first deploy:
+#   fly volumes create georgeveras_data --region sea --size 1
+[[mounts]]
+  source = "georgeveras_data"
+  destination = "/data"

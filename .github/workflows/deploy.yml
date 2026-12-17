@@ -1,0 +1,45 @@
+# Deploy georgeveras.com (and acta.works, same container) to Fly.io.
+#
+# A push to main is a publish. This exists because a pushed site once sat
+# unpublished for days: the domain is served by the Fly app, not by GitHub
+# Pages, so pushing alone used to change nothing a visitor could see.
+# The FLY_API_TOKEN secret holds a Fly deploy token scoped to the
+# georgeveras-site app only.
+name: Deploy to Fly
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-fly
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy georgeveras-site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy to Fly
+        run: flyctl deploy --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      - name: Verify the live site
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /tmp/home.html -w '%{http_code}' https://georgeveras.com/ || true)
+            if [ "$code" = "200" ] && grep -q 'AI Agent Orchestrator' /tmp/home.html; then
+              echo "georgeveras.com serves 200 with the expected title"
+              exit 0
+            fi
+            echo "attempt $i: HTTP $code, waiting"
+            sleep 10
+          done
+          echo "live check failed"
+          exit 1
