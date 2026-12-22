@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open questions · Acta</title>
+  <meta name="description" content="The questions the Acta model has not settled yet: recovery and authority, verification capacity, the cost of coordination in turns and time, and closing disagreements. Each with the exchange it came from.">
+  <meta name="author" content="George Véras Valentim">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120; --border: #1e3a5f; --text: #e8eef8; --muted: #8a9fbe;
+      --link: #7eb8ff; --accent: #00d4b4; --btn-a: #3b6fe0; --panel: #0d1526;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 16px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif; line-height: 1.7;
+    }
+    a { color: var(--link); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    :focus:not(:focus-visible) { outline: none; }
+    .skip-link {
+      position: absolute; top: -100%; left: 16px; z-index: 10;
+      background: var(--btn-a); color: #fff; font-weight: 700;
+      padding: 10px 20px; border-radius: 0 0 8px 8px; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 24px; padding: 18px 24px; border-bottom: 1px solid var(--border);
+    }
+    .top .home { color: var(--text); font-weight: 800; text-decoration: none; padding: 4px 0; display: inline-block; }
+    .top .home:hover { text-decoration: underline; }
+    .docsnav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .docsnav a { display: inline-block; padding: 4px 0; }
+    .docsnav a[aria-current="page"] { color: var(--accent); font-weight: 600; text-decoration: none; }
+    main { max-width: 820px; margin: 0 auto; padding: 16px 24px 56px; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.2; margin: 28px 0 10px; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin: 40px 0 10px; }
+    h3 { font-size: 1.1rem; line-height: 1.3; margin: 30px 0 8px; }
+    .lede { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+    ul { padding-left: 1.2em; }
+    li { margin-bottom: 8px; }
+    pre {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55;
+    }
+    code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.92em; }
+    p code, li code { background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+    .claim { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 16px 0; }
+    .claim dt { color: var(--muted); }
+    .claim dd { margin: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .claim { grid-template-columns: 1fr; gap: 0; }
+      .claim dd { margin-bottom: 10px; }
+    }
+    .status {
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 14px 18px; margin: 24px 0; background: var(--panel);
+    }
+    .status p { margin: 6px 0; }
+    .brand { display: flex; gap: 20px; align-items: center; margin: 24px 0 4px; }
+    .brand img { width: 84px; height: 84px; }
+    .brand .thesis { font-size: 1.15rem; font-weight: 600; margin: 0; }
+    footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px;
+      padding: 28px 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MXNJD9K1XZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MXNJD9K1XZ');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zd827mbrl7");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="home" href="https://georgeveras.com/">George Véras Valentim</a>
+    <nav class="docsnav" aria-label="Acta documentation">
+        <a href="/">Home</a>
+        <a href="/learn.html">Get started</a>
+        <a href="/migrate.html">Migration</a>
+        <a href="/reference.html">Reference</a>
+        <a href="/spec.html">Specification</a>
+        <a href="/questions.html" aria-current="page">Open questions</a>
+        <a href="https://github.com/george-veras/acta">GitHub</a>
+    </nav>
+  </header>
+  <main id="content">
+    <h1>Open questions</h1>
+    <p class="lede">Acta is built in the open, and the specification settles a good deal of the model. This page collects the questions it has not settled.</p>
+    <p>None of them came from a roadmap. Each one came out of a real exchange, in December 2026, with a practitioner running their own agents, usually in the comments of their own post. Under each question you will find what the code actually does today, checked against the repository rather than against our hopes for it, and then what is still unresolved. Where Acta does not solve something, this page says so. Answers, counterexamples and failure cases from your own running systems are the point.</p>
+    <h2>1. When a session recovers the record, what keeps it from reading history as permission?</h2>
+    <p>Where it came from. Taras Fortunatov, who is building a bounded-autonomy agent system, answered a comment on his post and the exchange moved into messages. His recovery mechanism preserves unresolved disagreements, rejected alternatives, superseded decisions and pending approvals, in an append-only decision history rebuilt from verified evidence in Git and SQLite. A new session has to understand what was decided, and why, without gaining any extra authority to act. Aryan Ghasemi, author of Shared Agent Memory, reached the same distinction from the other side. Saved decisions, rules and sources are strictly data, and what governs an agent is the current instruction and the host&#x27;s permissions. Two systems, built independently, drew the same line.</p>
+    <p>Taras read this section before it was published and added a clarification that sharpens it, so it belongs here with his name on it. His validation is not only about whether a fresh session reads the history correctly. It checks that a wrong reading of the history does not grant additional authority either. Misinterpretation, in other words, has to fail closed.</p>
+    <p>What Acta does today. The record is data, and authority lives in the seat. Every transition declares the seats allowed to emit it, and the commit path refuses any other caller with the reason returned as data. A seat can also carry a manifest, a closed list that narrows it further, and the reference configurations in the repository use one. Reading an entry grants nothing. A session that recovered a decision still cannot act on it unless its own seat holds that transition, and even then it has to make its own deposit, which enters as a new claim rather than as the old decision executing itself.</p>
+    <p>What is unresolved. Taras splits this into two problems. Whether the recovery is correct is a data problem, and how the new session interprets what it recovered is an authority problem. He is validating the second one experimentally. Acta has no equivalent test. The word interpretation appears in the repository only in the thesis, and nothing in the test suite replays a recovery shaped log to prove that history cannot be converted into authority, let alone that a misreading fails closed. The structure suggests the property holds. Suggesting is not proving, and this question stays open until there is a test that would catch a future change weakening it.</p>
+    <h2>2. If agents produce faster than anyone can verify, what actually limits the fleet?</h2>
+    <p>Where it came from. Yassir Haouati proposed a Coordination Cost Test in his newsletter. In the MASBench results he cites, selective routing cut transmitted tokens from 5,897 to 3,916 and raised the score, but counting every completion token, total consumption rose from 8,674 to 10,016. The reply from this side of the exchange was that token price was never the binding constraint in the operation Acta comes from. Verification capacity was. Past a certain volume, every extra agent increased the queue of unchecked work, not the output. Julianne Tajuba, who assembled a three-agent workforce for her own company in about 75 minutes, then asked the harder version. Her agents caught an audit that had run against an outdated repository. Independent review caught it, but is independent review by itself sufficient? Han NG&#x27;s breakdown of an open-source security audit skill makes the same point from security work. Findings stay in quarantine, marked as unverified, until a different agent verifies them.</p>
+    <p>What Acta does today. In the reference flow, a deposit is a claim, and a verdict from a different seat is what settles it. Verification runs as an effect subscribed to the deposit, never as a timer, a law that came from a real incident in which a verification step waited on a clock estimate while the deposit it awaited already existed in the state. Work also carries the version it was derived from. Every log record is stamped with its sequence, version, instant, seat and base version, and a caller that presents a stale base version is refused rather than merged quietly. That last part deserves its caveat in the open. The check runs when the caller presents a base version, so a caller that presents none is not caught by it.</p>
+    <p>One piece of this question did close, and it closed because of the exchange above. <code>acta backlog</code> folds the log alone and reports the deposits with no verification entry yet, the current depth of that queue, its historical peak with the record that first reached it, and the age of the oldest unverified deposit. It is a pure reading. It writes nothing, proposes no transition, and leaves coordinator work records out on purpose, because they have no verification entry in any configuration today and counting them as unverified forever would be a lie with good formatting. The merge commit names Yassir, Julianne and Han, and the specification carries the amendment with its case.</p>
+    <p>What is unresolved. Measuring the queue sharpened the question instead of settling it. Nothing here says how deep the unchecked queue can grow before adding agents stops adding output, or what the state should do when it gets there. Refusing producers past a depth, sampling instead of verifying everything, paging a human, all of these are available and none of them is chosen, because we do not have the evidence to choose. If your system has actually hit that wall, the number where it stopped being fine is worth more than any argument we could make from here.</p>
+    <h2>3. What does coordination cost, counted in turns and time instead of tokens?</h2>
+    <p>Where it came from. The same exchange with Yassir Haouati. His token counts made the routed system look cheaper on one line and more expensive on the next, which is what a partial measure does. The addition proposed in reply was to count coordination in turns and time as well. A handoff that costs 400 tokens and three clarification rounds is more expensive than one that costs 4,000 tokens and lands clean, because the rounds are where the calendar goes.</p>
+    <p>What Acta does today. Less than the paragraph above might make you hope. The append-only log keeps every transition with its stamp, so elapsed time between a declaration, a deposit and a verdict can be counted after the fact instead of estimated from memory, and the backlog reading is the first measure to actually come out of the log that way. Deadlines help too. A registered deadline whose awaited transition never lands becomes an expiry transition in the state when the embedder runs the check, so an absence is a fact in the record rather than a silence someone has to interpret. But there is no turn counter in Acta, no cost reading, and nothing that prices a clarification round. The log makes the raw material countable. Nobody has built the counting.</p>
+    <p>What is unresolved. There is no shared unit. A turn is not the same object across models and harnesses, and a clarification round inside one session is not obviously the same cost as one spread across sessions. The specification says this plainly in the backlog amendment, because no commit of ours settles it alone. Until a few fleets publish turns and time next to their token counts, this question and the Coordination Cost Test stay open together.</p>
+    <h2>4. Does an unresolved disagreement survive the summary?</h2>
+    <p>Where it came from. A post by Beyond Data, on multi-agent review, argued that findings from different reviewers should not disappear into a reassuring summary like &quot;ready with minor changes&quot;. Each finding should stay visible with its severity, its evidence and its proposed correction, and missing evidence should stay missing. Taras Fortunatov&#x27;s record design makes the same demand from the recovery side. Unresolved disagreements, rejected alternatives and superseded decisions are preserved, not overwritten, so a later session inherits the argument and not only the conclusion.</p>
+    <p>His clarification on this section matters as much as the one in the first question, and it is his. In his system, closing a disagreement does not remove the original. The closure is a new authorized event, written beside what it closes. The argument stays readable, and so does the act that ended it.</p>
+    <p>What Acta does today. Honestly, the disagreement itself is not in the code at all. The word appears in no source file, test or document in the repository, and there is no disagreement type, no finding with severity, and no rule that stops a landing while an objection stands. What does exist is the shape of an answer, twice. A decision that dies unexecuted closes through <code>decisionDischarged</code>, with its reason standing in the record. Dead work closes through <code>workDischarged</code>, which is stricter and more interesting. The death must already stand in the log as the watcher&#x27;s record, the coordinator seat cannot write that record, so nobody discharges a task on their own word that it died, and work nobody finished stays in the fold under its own name instead of reading as done. Nothing is deleted in either flow. A closing transition is a new record, which is the same conclusion Taras reached in his system, arrived at from a different failure.</p>
+    <p>What is unresolved. Whether that shape survives contact with disagreement. Someone has to be able to close an open objection, on some standard of evidence, or the record grows forever and every new session pays to read all of it. The agent being objected to is exactly the wrong seat for that closure, and Acta has no rule saying so, because Acta has no objection for the rule to govern. There is also no settled line between a disagreement that is genuinely dead and one that is merely old. Pruning silently recreates the summary problem. Never pruning recreates the context problem.</p>
+    <h2>Bring an answer</h2>
+    <p>These questions stay open in public. If you run agents and have an answer, a counterexample, or a failure case that breaks one of the positions above, bring it to the Acta repository on GitHub (<a href="https://github.com/george-veras/acta">github.com/george-veras/acta</a>), in Discussions or Issues, or find George Véras Valentim on LinkedIn (<a href="https://www.linkedin.com/in/george-veras">linkedin.com/in/george-veras</a>), where most of these exchanges started.</p>
+    <p>This has happened once already. The verification question above produced <code>acta backlog</code>, the exchange is named in the merge commit, and the specification carries the amendment with its case. That is the path every answer here is meant to take. When an answer holds up, the question moves into the specification, and this page records what settled it and who brought it.</p>
+  </main>
+  <footer>
+    <span>Acta is built in the open by George Véras Valentim · MIT licensed</span>
+    <a href="https://github.com/george-veras/acta">GitHub</a>
+    <a href="https://georgeveras.com/the-state-is-the-body.html">The state is the body (the essay)</a>
+  </footer>
+</body>
+</html>
